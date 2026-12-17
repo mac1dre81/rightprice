@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RightPrice — Creator &amp; UGC Usage-Rights Quote Calculator</title>
+  <meta
+    name="description"
+    content="Free creator & UGC brand deal calculator. Price ad usage rights, whitelisting, exclusivity, and raw footage accurately—and generate a counter-offer email in 1 click."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css?v=3" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">RP</span>
+        <span class="brand-name">RightPrice</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="resetBtn" class="btn btn-ghost btn-sm">Reset</button>
+        <button type="button" id="openPartnerTabBtn" class="btn btn-accent btn-sm">Send Contract &amp; Invoice</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero no-print">
+      <p class="hero-kicker">Creator &amp; UGC Pricing Benchmark</p>
+      <h1>Price your brand deal.<br />Keep your ad rights.</h1>
+      <p class="hero-sub">
+        Calculate deliverables, paid ad usage, whitelisting, and exclusivity in seconds—then copy a
+        ready-to-send counter-offer email.
+      </p>
+    </section>
+
+    <div class="workspace-grid">
+      <!-- LEFT: SINGLE UNIFIED DEAL BUILDER -->
+      <section class="panel no-print" aria-label="Deal parameters">
+        <div class="panel-section">
+          <div class="section-head">
+            <h2>Deliverables</h2>
+            <select id="currencySelect" class="select-compact" aria-label="Currency">
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+              <option value="CAD">CAD (CA$)</option>
+              <option value="AUD">AUD (A$)</option>
+            </select>
+          </div>
+
+          <div class="preset-pills" id="presetPills" role="group" aria-label="Creator tier presets">
+            <button type="button" class="pill" data-preset="ugc_starter">UGC Starter · $250</button>
+            <button type="button" class="pill" data-preset="ugc_pro">UGC Pro · $450</button>
+            <button type="button" class="pill" data-preset="micro_organic">10k–50k · $600</button>
+            <button type="button" class="pill" data-preset="mid_organic">50k–250k · $1,500</button>
+            <button type="button" class="pill" data-preset="newsletter">Newsletter · $400</button>
+          </div>
+
+          <div class="form-grid two-col">
+            <div class="field">
+              <label for="baseRateInput">Base Rate</label>
+              <div class="input-prefix-wrap">
+                <span class="input-prefix" id="currencyPrefix">$</span>
+                <input type="number" id="baseRateInput" min="0" step="25" value="450" inputmode="numeric" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="deliverableCountInput">Deliverables</label>
+              <input type="number" id="deliverableCountInput" min="1" max="20" value="1" inputmode="numeric" />
+            </div>
+          </div>
+
+          <details class="inline-estimator">
+            <summary>Estimate base rate from hours &amp; expenses</summary>
+            <div class="estimator-grid">
+              <div class="field">
+                <label for="estHoursInput">Hours</label>
+                <input type="number" id="estHoursInput" min="0" step="0.5" value="4" inputmode="decimal" />
+              </div>
+              <div class="field">
+                <label for="estHourlyInput">Hourly Rate</label>
+                <input type="number" id="estHourlyInput" min="0" step="5" value="90" inputmode="numeric" />
+              </div>
+              <div class="field">
+                <label for="estExpensesInput">Expenses</label>
+                <input type="number" id="estExpensesInput" min="0" step="10" value="90" inputmode="numeric" />
+              </div>
+            </div>
+          </details>
+
+          <div class="form-grid two-col">
+            <div class="field">
+              <label for="hookVariationsInput">Extra Hook Variations</label>
+              <input type="number" id="hookVariationsInput" min="0" max="20" value="0" inputmode="numeric" />
+            </div>
+            <div class="field field-end">
+              <label class="switch-row" for="rawFootageToggle">
+                <span>Raw Footage (+40%)</span>
+                <input type="checkbox" id="rawFootageToggle" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-divider"></div>
+
+        <div class="panel-section">
+          <div class="section-head">
+            <h2>Usage &amp; Licensing</h2>
+          </div>
+
+          <div class="field">
+            <label for="usageDurationSelect">Paid Ad Usage Rights</label>
+            <select id="usageDurationSelect">
+              <option value="none">Organic only — no paid ads (+0%)</option>
+              <option value="30d">30-Day Paid Ad Usage (+25%)</option>
+              <option value="90d" selected>90-Day Paid Ad Usage (+65%)</option>
+              <option value="180d">6-Month Paid Ad Usage (+110%)</option>
+              <option value="365d">12-Month Paid Ad Usage (+175%)</option>
+              <option value="perpetual">Perpetual / In-Perpetuity (+300%)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="switch-row" for="whitelistingToggle">
+              <span>Whitelisting / Spark Ads (+30%)</span>
+              <input type="checkbox" id="whitelistingToggle" />
+            </label>
+          </div>
+
+          <div class="form-grid two-col">
+            <div class="field">
+              <label for="exclusivitySelect">Category Exclusivity</label>
+              <select id="exclusivitySelect">
+                <option value="none">None (+0%)</option>
+                <option value="30d">30 Days (+30%)</option>
+                <option value="90d">90 Days (+75%)</option>
+                <option value="180d">6 Months (+140%)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rushSelect">Turnaround</label>
+              <select id="rushSelect">
+                <option value="none">Standard 5–7 days</option>
+                <option value="72h">72h Priority (+25%)</option>
+                <option value="48h">48h Express (+40%)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <details class="panel-details">
+          <summary>
+            <span>Compare Brand's Offer &amp; Personalize Email</span>
+            <span class="details-tag">Optional</span>
+          </summary>
+          <div class="details-body">
+            <div class="form-grid two-col">
+              <div class="field">
+                <label for="brandOfferInput">Brand's Offer</label>
+                <div class="input-prefix-wrap">
+                  <span class="input-prefix" id="offerCurrencyPrefix">$</span>
+                  <input type="number" id="brandOfferInput" min="0" step="25" placeholder="e.g. 400" inputmode="numeric" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="brandNameInput">Brand Name</label>
+                <input type="text" id="brandNameInput" placeholder="e.g. GlowCo" />
+              </div>
+            </div>
+            <div class="form-grid two-col">
+              <div class="field">
+                <label for="creatorNameInput">Your Name</label>
+                <input type="text" id="creatorNameInput" placeholder="e.g. Alex" />
+              </div>
+              <div class="field">
+                <label for="deliverableNameInput">Deliverable Label</label>
+                <input type="text" id="deliverableNameInput" value="UGC video" placeholder="e.g. TikTok Reel" />
+              </div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- RIGHT: SINGLE UNIFIED OUTPUT PANEL WITH CLEAN TABS -->
+      <aside class="panel panel-output" aria-label="Quote and counter-offer">
+        <div class="output-tabs no-print" id="outputTabs" role="tablist">
+          <button type="button" class="output-tab active" data-view="quote" role="tab" aria-selected="true">
+            Quote Breakdown
+          </button>
+          <button type="button" class="output-tab" data-view="email" role="tab" aria-selected="false">
+            Counter-Offer Email
+          </button>
+          <button type="button" class="output-tab" data-view="partner" role="tab" aria-selected="false">
+            Contract &amp; Invoice
+          </button>
+        </div>
+
+        <!-- VIEW 1: QUOTE -->
+        <div id="view-quote" class="output-view">
+          <div class="quote-header">
+            <div>
+              <span class="quote-label">Recommended Quote</span>
+              <div class="quote-total" id="quoteTotal">$745</div>
+            </div>
+            <button type="button" id="printBtn" class="btn btn-outline btn-sm no-print">
+              Save PDF
+            </button>
+          </div>
+
+          <div id="offerGapBanner" class="offer-gap hidden" role="status"></div>
+
+          <div class="metrics-row">
+            <div class="metric">
+              <span>Open High</span>
+              <strong id="anchorHigh">$855</strong>
+            </div>
+            <div class="metric">
+              <span>Walk-Away Floor</span>
+              <strong id="walkAwayFloor">$610</strong>
+            </div>
+            <div class="metric">
+              <span>Rights Share</span>
+              <strong id="rightsSharePct">39%</strong>
+            </div>
+          </div>
+
+          <div class="split-bar-wrap" aria-hidden="true">
+            <div class="split-bar">
+              <div class="split-prod" id="splitProdBar" style="width: 61%"></div>
+              <div class="split-rights" id="splitRightsBar" style="width: 39%"></div>
+            </div>
+            <div class="split-legend">
+              <span><i class="dot dot-prod"></i> Production</span>
+              <span><i class="dot dot-rights"></i> Licensing &amp; Rights</span>
+            </div>
+          </div>
+
+          <div id="warningsList" class="warnings-list"></div>
+
+          <ul id="lineItemsList" class="line-items"></ul>
+
+          <div class="quote-footer-cta no-print">
+            <button type="button" id="goToEmailBtn" class="btn btn-primary btn-block">
+              Generate Counter-Offer Email →
+            </button>
+          </div>
+        </div>
+
+        <!-- VIEW 2: COUNTER-OFFER EMAIL -->
+        <div id="view-email" class="output-view hidden no-print">
+          <div class="email-top">
+            <div class="tone-tabs" id="toneTabs" role="tablist" aria-label="Email tone">
+              <button type="button" class="tone-tab active" data-tone="collaborative" role="tab" aria-selected="true">
+                Collaborative
+              </button>
+              <button type="button" class="tone-tab" data-tone="firm" role="tab" aria-selected="false">
+                Firm Anchor
+              </button>
+              <button type="button" class="tone-tab" data-tone="budget_pushback" role="tab" aria-selected="false">
+                Budget Pushback
+              </button>
+            </div>
+            <button type="button" id="copyEmailBtn" class="btn btn-accent btn-sm">
+              Copy Email
+            </button>
+          </div>
+
+          <label for="emailPreview" class="sr-only">Generated counter-offer email</label>
+          <textarea id="emailPreview" class="email-textarea" rows="15" readonly></textarea>
+        </div>
+
+        <!-- VIEW 3: CONTRACT & INVOICE PARTNER -->
+        <div id="view-partner" class="output-view hidden no-print">
+          <div class="vault-panel">
+            <span class="vault-badge">Next Step · Free Trial</span>
+            <h3>Send this <span id="partnerQuoteAmount">$745</span> quote as a real contract &amp; invoice</h3>
+            <p class="vault-copy">
+              Don't send a raw PayPal link or risk Net-60 ghosting. Lock in your usage-rights window,
+              50% upfront deposit, and automated payment reminders in under 60 seconds.
+            </p>
+            <ul class="vault-list">
+              <li><strong>E-Signed Brand Deal Contracts</strong> — clearly state 30/90/365-day ad usage limits.</li>
+              <li><strong>Automated 50% Deposit Invoices</strong> — collect half upfront before you film.</li>
+              <li><strong>Client Portal &amp; Reminders</strong> — track approvals and overdue invoices automatically.</li>
+            </ul>
+            <a
+              href="#partner-link"
+              id="partnerCtaBtn"
+              class="btn btn-accent btn-block"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Create Contract &amp; Invoice Free →
+            </a>
+            <p class="vault-footnote">
+              Disclosure: We may earn a partner commission if you sign up through this link, at no extra cost to you.
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer no-print">
+    <div class="container footer-inner">
+      <span>RightPrice</span>
+      <span>100% client-side · No data leaves your browser</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/app.js?v=3"></script>
+</body>
+</html>
